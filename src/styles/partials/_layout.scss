@@ -34,8 +34,8 @@
 }
 
 // Links to the three tools. Beside the name on wide screens, on their own row
-// below it on phones. On hover, a thick green bar draws in under a link and
-// draws back out when the pointer leaves.
+// below it on phones. On hover, a thick bar in that tool's own color draws in
+// under a link and draws back out when the pointer leaves.
 .site-nav {
   order: 3;
   width: 100%;
@@ -71,7 +71,7 @@
       bottom: 0.1rem;
       height: 4px;
       border-radius: 2px;
-      background: var(--accent);
+      background: var(--tool, var(--accent));
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
