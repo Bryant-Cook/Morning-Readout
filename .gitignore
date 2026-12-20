@@ -1,0 +1,12 @@
+# Dependencies
+/node_modules
+
+# Build output (made by npm run build)
+/dist
+
+# Wrangler
+.wrangler/
+.dev.vars*
+
+# macOS
+.DS_Store

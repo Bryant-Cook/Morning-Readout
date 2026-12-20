@@ -1,0 +1,15 @@
+{
+  "name": "morning-readout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0",
+    "wrangler": "^4.176.0"
+  }
+}

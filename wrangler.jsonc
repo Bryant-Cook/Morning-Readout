@@ -1,0 +1,22 @@
+{
+  // The Morning Readout homepage: static files in dist/, served by a Worker
+  // that only sends www.morningreadout.com to morningreadout.com.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "morning-readout",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "morningreadout.com", "custom_domain": true },
+    { "pattern": "www.morningreadout.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false
+}

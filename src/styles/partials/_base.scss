@@ -1,0 +1,141 @@
+// src/styles/partials/_base.scss
+@use 'sass:map';
+@use 'variables' as *;
+
+$latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+@font-face {
+  font-family: 'Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('/fonts/plex-sans.woff2') format('woff2-variations');
+  unicode-range: $latin;
+}
+
+// Light is the base; .dark-theme on <body> switches to the dark set.
+:root {
+  --bg: #{$light-bg};
+  --surface: #{$light-surface};
+  --line: #{$light-line};
+  --line-strong: #{$light-line-strong};
+  --text: #{$light-text};
+  --muted: #{$light-muted};
+  --accent: #{$light-accent};
+  --accent-ink: #{$light-accent-ink};
+  --tile-dim: #{$light-tile-dim};
+  color-scheme: light;
+}
+
+.dark-theme {
+  --bg: #{$dark-bg};
+  --surface: #{$dark-surface};
+  --line: #{$dark-line};
+  --line-strong: #{$dark-line-strong};
+  --text: #{$dark-text};
+  --muted: #{$dark-muted};
+  --accent: #{$dark-accent};
+  --accent-ink: #{$dark-accent-ink};
+  --tile-dim: #{$dark-tile-dim};
+  color-scheme: dark;
+}
+
+// Each tool's color, for its card and its tiles.
+@each $id, $c in $tools {
+  .tool--#{$id},
+  .tile--#{$id} {
+    --tool: #{map.get($c, light)};
+    --tool-ink: #{map.get($c, light-ink)};
+  }
+
+  .dark-theme .tool--#{$id},
+  .dark-theme .tile--#{$id} {
+    --tool: #{map.get($c, dark)};
+    --tool-ink: #{map.get($c, dark-ink)};
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: $font-sans;
+  font-size: $step-0;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(100% - 2.5rem, $page);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: $radius;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

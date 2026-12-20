@@ -1,0 +1,48 @@
+// src/styles/partials/_variables.scss
+// The same instrument-panel palette as the three tools, with green as the
+// homepage's own accent. Each tool card uses its tool's color. Every text
+// color passes WCAG AA on the surface it sits on.
+
+// Dark (the default)
+$dark-bg: #10141a;
+$dark-surface: #171d25;
+$dark-line: #2a3340;
+$dark-line-strong: #4a5666;
+$dark-text: #e8ecf1;
+$dark-muted: #9aa6b4;
+$dark-accent: #9fe0b4;
+$dark-accent-ink: #0b1a10;
+$dark-tile-dim: #19212c;
+
+// Light
+$light-bg: #f4f6f8;
+$light-surface: #ffffff;
+$light-line: #d8dee6;
+$light-line-strong: #8a95a3;
+$light-text: #17212b;
+$light-muted: #55606d;
+$light-accent: #1d6b3a;
+$light-accent-ink: #ffffff;
+$light-tile-dim: #e4e9ef;
+
+// The tools' own colors: accent, and the text on it.
+$tools: (
+  locale: (light: #1f56c4, light-ink: #ffffff, dark: #8fbaff, dark-ink: #0d1420),
+  speed: (light: #a84a06, light-ink: #ffffff, dark: #ffa04d, dark-ink: #1a0e04),
+  jobs: (light: #6b3fc4, light-ink: #ffffff, dark: #c3a6ff, dark-ink: #140d22),
+);
+
+// Type
+$font-sans: 'Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+$step--1: 0.875rem;
+$step-0: 1rem;
+$step-1: 1.25rem;
+$step-2: 1.5rem;
+$step-3: clamp(2.1rem, 1.4rem + 2.8vw, 3.1rem);
+
+// Layout
+$page: 76rem;
+$measure: 42rem;
+$radius: 4px;
+$bp-md: 48rem;
+$bp-lg: 64rem;
