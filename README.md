@@ -1,5 +1,9 @@
 # Morning Readout
 
+[![Checks](https://github.com/Bryant-Cook/Morning-Readout/actions/workflows/checks.yml/badge.svg)](https://github.com/Bryant-Cook/Morning-Readout/actions/workflows/checks.yml)
+
+![The Morning Readout home page with cards for the three tools](docs/screenshot.png)
+
 The homepage at [morningreadout.com](https://morningreadout.com/). It links to the three tools:
 
 - [Localization Checker](https://locale.morningreadout.com/)
