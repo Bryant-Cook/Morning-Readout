@@ -19,6 +19,9 @@ writeFileSync(dist + cssName, css);
 
 // The tile wall behind the top of the page. A few tiles in the side columns
 // take the color of one of the tools. A fixed seed keeps the layout the same.
+// Colored tiles fail contrast under the gray intro text, so they go only in
+// columns that are never under it at any screen width: 0 to 4 on the left
+// (outside the page column) and 18 and up on the right (past the 42rem intro).
 const COLS = 26;
 const ROWS = 9;
 function random(seed) {
@@ -35,7 +38,7 @@ const TOOLS = ["locale", "speed", "jobs"];
 let tiles = "";
 for (let y = 0; y < ROWS; y++) {
   for (let x = 0; x < COLS; x++) {
-    const side = x <= 8 || x >= 17;
+    const side = x <= 4 || x >= 18;
     const lit = side && rand() < 0.16 ? ` tile--${TOOLS[Math.floor(rand() * 3)]}` : "";
     // The wall ripples out from the middle of the top row.
     const delay = Math.min(16, Math.floor(Math.abs(x - 12.5)) + y);
